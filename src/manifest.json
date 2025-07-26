@@ -48,21 +48,16 @@
      "img/game/bunny.webp",
      "img/game/rabbit.webp",
      "img/crosshair.png",
-     "img/close.png",
-     "img/sponsors/colordoctor.jpg",
-     "img/sponsors/waterpik.jpg",
-     "img/sponsors/picks.jpg",
-     "img/sponsors/laser.jpg",
-     "img/sponsors/color.jpg",
-     "img/sponsors/prismacolor.jpg",
-     "img/sponsors/bulb.jpg",
-     "img/sponsors/purple.jpg"
+     "img/close.png"
    ],
    "permissions": [
-      "activeTab", "tabs", "<all_urls>", "storage", "alarms"
+      "activeTab", "tabs", "scripting", "storage", "clipboardWrite"
    ],
    "browser_specific_settings": {"gecko": {"id": "jid1-kCS67LPIOiGf2Q@jetpack"}},
-   "content_security_policy": "script-src 'self'; object-src 'self'",
+   "content_security_policy": {
+          "extension_pages": "script-src 'self'; object-src 'self'",
+          "sandbox": "sandbox allow-scripts; script-src 'self'"
+   },
    "default_locale": "en",
    "version": "0.0.2.39"
 }
