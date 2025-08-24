@@ -258,7 +258,7 @@ chrome.runtime.sendMessage({goToOrVisitTab:'options.html?palette='+hex}, functio
 		(opts.ShowRGBHSL&&opts.EnableRGB&&rgb?Cr.elm('input',{type:'text',readonly:true,style:'max-width:150px;display:block;',value:fmt_rgb,id:'cprgbvl',event:['mouseover',selectTargElm]}):0),
 		(opts.ShowRGBHSL&&opts.EnableHSL&&hsv?Cr.elm('input',{type:'text',readonly:true,style:'max-width:150px;display:block;',value:'hsl'+formatColorValuesWith(opts.CSS3ColorFormat,hsv.h,hsv.s,hsv.v,0,1,1),id:'cphslvl',event:['mouseover',selectTargElm]}):0)
 	], n_shad);
-	
+
 	if(opts.guessColorNameInPage){
 		var bestNames = namesForColor(rgb);
 		//console.log('best names for', rgb, bestNames);
