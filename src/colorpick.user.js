@@ -1,6 +1,6 @@
 var elmid1='color_pick_click_box',elmid2='ChromeExtension:Color-Pick.com';
 if(typeof(exitAndDetach)=='function')exitAndDetach();
-var n=null,c=null,waterm=null,watermlo=null,watermct=null,wmMoveCtr=0,wmTipsTotal=6,lastMoveInc=0,gameScr=false,hex='F00BAF',lasthex='',rgb={};hsv={};scal=1,ex=0,ey=0,isEnabled=false,isLocked=false,msg_bg_unavail=chrome.i18n.getMessage('bgPageUnavailable');
+var n=null,n_shad=null,c=null,waterm=null,watermlo=null,watermct=null,wmMoveCtr=0,wmTipsTotal=6,lastMoveInc=0,gameScr=false,hex='F00BAF',lasthex='',rgb={};hsv={};scal=1,ex=0,ey=0,isEnabled=false,isLocked=false,msg_bg_unavail=chrome.i18n.getMessage('bgPageUnavailable');
 var ntx={ // transition states of element n...
     def: 'box-shadow 0.5s ease-out',
     swp: 'box-shadow 0.5s ease-out, top 0.25s ease-out, left 0.25s ease-out',
@@ -23,7 +23,7 @@ var isMakingNew=false,lastNewTimeout=0,snapshotLoadedTimeout=0,imageRequestReach
 var snapModeDetected = window.location.href.indexOf(pickHtmlUrl) === 0;
 var msg_bg_unavail_snap=msg_bg_unavail,msg_error='Error',opts_url=pickHtmlUrl,msg_ext_name='ColorPick',ext_icon=pickHtmlUrl,ext_close=pickHtmlUrl;
 
-function _ge(n){return document.getElementById(n);}
+function _ge(nam){return document.getElementById(nam);}
 function RGBtoHex(R,G,B) {return applyHexCase(toHex(R)+toHex(G)+toHex(B));}
 function applyHexCase(hex){return opts.hexIsLowerCase ? hex.toLowerCase() : hex;}
 function toHex(N) {//http://www.javascripter.net/faq/rgbtohex.htm
@@ -222,7 +222,7 @@ function setPixelPreview(hxe,lhex){
 	if(isLocked || !isEnabled)return;
 	hex=hxe?hxe:hex;
 	if(!_ge('previewArea') || (rgb && !_ge('cprgbvl'))){
-		emptyNode(n);
+		emptyNode(n_shad);
 		Cr.elm('div',{id:'previewArea'},[
 			ticvs,
 			Cr.elm('br'),
@@ -232,7 +232,7 @@ function setPixelPreview(hxe,lhex){
 			(opts.showPreviousClr&&lhex!='none'?Cr.elm('input',{type:'text',size:1,style:'max-width:50px;font-size:10pt;background-color:#'+lhex+';border:'+opts.borderValue+';border-left:none;',value:''}):0),
 			(opts.ShowRGBHSL&&opts.EnableRGB&&rgb?Cr.elm('input',{type:'text',readonly:true,style:'max-width:150px;display:block;',value:'rgb'+formatColorValuesWith(opts.CSS3ColorFormat,rgb.r,rgb.g,rgb.b),id:'cprgbvl',event:['mouseover',selectTargElm]}):0),
 			(opts.ShowRGBHSL&&opts.EnableHSL&&hsv?Cr.elm('input',{type:'text',readonly:true,style:'max-width:150px;display:block;',value:'hsl'+formatColorValuesWith(opts.CSS3ColorFormat,hsv.h,hsv.s,hsv.v,0,1,1),id:'cphslvl',event:['mouseover',selectTargElm]}):0)
-		],n);
+		], n_shad);
 		if(!opts.EnableHex) _ge('cphexvl').style.display="none";
 		keepOnScreen();
 	}else{
@@ -255,7 +255,7 @@ var lastHex='';
 //var goodHexCounter=0;
 function setDisplay(){//Cr.elm
 	if( !n ) return;
-	emptyNode(n);
+	emptyNode(n_shad);
 	var iconStyles = 'width:20px;height:20px;min-width:20px;min-height:20px;vertical-align:bottom;box-sizing:unset;box-shadow:none;background:unset;padding:8px;cursor:default;';
 	var fmt_rgb = 'rgb'+formatColorValuesWith(opts.CSS3ColorFormat,rgb.r,rgb.g,rgb.b);
 	Cr.elm('div',{},[
@@ -269,13 +269,13 @@ chrome.runtime.sendMessage({goToOrVisitTab:'options.html?palette='+hex}, functio
 		Cr.elm('input',{type:'image',role:'img',style:iconStyles,src:chrome.runtime.getURL('img/close.png'),title:chrome.i18n.getMessage('closeAndExit')+' [esc]',id:'cpexitbtn',event:['click',dissableColorPickerFromHere,true]}),
 		(opts.ShowRGBHSL&&opts.EnableRGB&&rgb?Cr.elm('input',{type:'text',readonly:true,style:'max-width:150px;display:block;',value:fmt_rgb,id:'cprgbvl',event:['mouseover',selectTargElm]}):0),
 		(opts.ShowRGBHSL&&opts.EnableHSL&&hsv?Cr.elm('input',{type:'text',readonly:true,style:'max-width:150px;display:block;',value:'hsl'+formatColorValuesWith(opts.CSS3ColorFormat,hsv.h,hsv.s,hsv.v,0,1,1),id:'cphslvl',event:['mouseover',selectTargElm]}):0)
-	],n);
+	], n_shad);
 	
 	if(opts.guessColorNameInPage){
 		var bestNames = namesForColor(rgb);
 		//console.log('best names for', rgb, bestNames);
 		for( var b=0; b<bestNames.length; b++){
-			createNamedSwatch(bestNames[b].d, bestNames[b].r, {hex: hex}, n);
+			createNamedSwatch(bestNames[b].d, bestNames[b].r, {hex: hex}, n_shad);
 		}
 	}
 
@@ -290,7 +290,7 @@ chrome.runtime.sendMessage({goToOrVisitTab:'options.html?palette='+hex}, functio
 //					events:['click', navToReg],
 //					childNodes:[Cr.txt(chrome.i18n.getMessage('registerBannerLong'))]
 //				})
-//			], n);
+//			], n_shad);
 //		}
 //	}
 	lastHex=hex;
@@ -305,7 +305,8 @@ function keepAliveFires(){
 function createNamedSwatch(d, colorNamesSrcInfo, origColorMeta, optParentNode){
 	var distRounded = Math.round(d*100)/100;
 	return Cr.elm('div', {
-		event:['click',function(ev){ chrome.runtime.sendMessage({goToOrVisitTab:'options.html?palette='+colorNamesSrcInfo.h}, function(r){}); ev.preventDefault();},true],
+		event:['click',function(ev){ if(!ev.isTrusted){return;}
+ chrome.runtime.sendMessage({goToOrVisitTab:'options.html?palette='+colorNamesSrcInfo.h}, function(r){}); ev.preventDefault();},true],
 		style: 'display:block;background: linear-gradient(90deg, #'+colorNamesSrcInfo.h+' 90%, #'+origColorMeta.hex+' 100%);text-align:left;color:black;text-shadow:1px 1px 6px white;padding:0.3em;',
 		name: '#'+colorNamesSrcInfo.h,
 		title: '#'+colorNamesSrcInfo.h+' '+colorNamesSrcInfo.n + ' (distance from source: '+distRounded+')'
@@ -315,7 +316,7 @@ function picked(ev){
 	if(isLocked){
 		lasthex = hex;
 		isLocked=false;
-		emptyNode(n);
+		emptyNode(n_shad);
 	}else{
 		try{
 			copyColorIfEna();
@@ -511,7 +512,8 @@ function prefsLoadedCompleteInit(){
         style:'position:fixed;width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;top:0px!important;left:0px!important;margin:0px!important;padding:0px!important;overflow:hidden;z-index:2147483646;cursor:'+crosshairCss(),
         events:[['click',picked,true],['mousedown',function(ev){if(ev.which!=2)ev.preventDefault();}]]
     },[],document.body);
-	n=Cr.elm('div',{id:elmid2,style:'position:fixed;min-width:30px;max-width:300px;min-height:30px;box-shadow:2px 2px 2px #999;transition:'+ntx.def+'; border:'+opts.borderValue+';z-index:2147483646;cursor:default;padding:4px;'},[Cr.txt(' ')],document.body);
+	n=Cr.elm('div',{id:elmid2,style:'position:fixed;min-width:30px;max-width:300px;min-height:30px;box-shadow:2px 2px 2px #999;transition:'+ntx.def+'; border:'+opts.borderValue+';z-index:2147483646;cursor:default;padding:4px;'},[],document.body);
+	n_shad = n.attachShadow({mode: 'closed'});
 	if( !opts.hideWatermark ){
 		waterml=Cr.elm('img',{src:chrome.runtime.getURL('img/icon64.png'), width:64, align:"top", style:'vertical-align:top;display:inline-block;position:relative !important;padding: 0 0 5px 0 !important;margin:0 !important;'});
 		watermct=Cr.elm('div',{id:'wm-content',style:'margin:7px'});
@@ -573,6 +575,7 @@ function swapSides(elm, olds, news, length, swappedCb){
 	}, 500);
 }
 function moveWm(ev, swappedFn, forceDifferentSwap){
+	if(!ev.isTrusted){return;}
 	if(!waterm || (waterm.name == 'data-stay-put' && !forceDifferentSwap)) return;
     swappedFn = swappedFn || wmSwapped;
 	var t=waterm.style.top.match(/^0/), r=waterm.style.right.match(/^0/), b=waterm.style.bottom.match(/^0/), l=waterm.style.left.match(/^0/);
