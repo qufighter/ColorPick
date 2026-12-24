@@ -388,21 +388,25 @@ function inform_history_update(){
 	chrome.runtime.sendMessage({historypush:true, fromoptions:instanceId}, function(response){});
 }
 
-function persist_history_state(){
+function persist_history_state(only_if_found_array_of_size){
 	var exiHisInner=document.getElementById('historyInner');
 	var histories = exiHisInner.getElementsByClassName('clickSwatch');
 	var toSave = [];
 	if( histories.length ){
 		if( localStorage['oldHistoryFirst'] != 'true' ){
 			for( var h=histories.length-1; h>-1; h-- ){
-				toSave.push(histories[h].getAttribute('name'));
+				toSave.push(histories[h].getAttribute('name').replace('#', ''));
 			}
 		}else{
 			for( var h=0,hl=histories.length;h<hl;h++ ){
-				toSave.push(histories[h].getAttribute('name'));
+				toSave.push(histories[h].getAttribute('name').replace('#', ''));
 			}
 		}
 	}
+        if( only_if_found_array_of_size && toSave.length < only_if_found_array_of_size ){
+               console.warn('not saving over localStorage.colorPickHistory threshold not met');
+               return;
+        }
 	localStorage['colorPickHistory']=toSave.join('#');//.split('##').join('#');
 	inform_history_update();
 }
