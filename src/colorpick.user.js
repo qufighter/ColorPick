@@ -249,8 +249,10 @@ function setDisplay(){//Cr.elm
 	Cr.elm('div',{},[
 		(opts.EnableHex && !opts.hexHasHash)?Cr.elm('span',{style:'vertical-align:bottom;padding:8px 4px;display:inline-block;'},[Cr.txt('#')]):0,
 		Cr.elm('input',{type:'text',readonly:true,size:8,style:'max-width:75px;font-size:10pt;vertical-align:bottom;padding:8px;border:'+opts.borderValue,id:'cphexvl',value:(opts.hexHasHash?'#':'')+hex,event:['mouseover',selectTargElm]}),
-		Cr.elm('input',{type:'image',role:'img',style:iconStyles,src:chrome.runtime.getURL('img/icons/history/icon32.png'),title:chrome.i18n.getMessage('history'),id:'cphistbtn',event:['click',function(ev){ chrome.runtime.sendMessage({goToOrVisitTab:'options.html?history='+hex}, function(r){}); ev.preventDefault();},true]}),
-		Cr.elm('input',{type:'image',role:'img',style:iconStyles,src:chrome.runtime.getURL('img/icons/palette/icon32.png'),title:chrome.i18n.getMessage('generate_palette'),id:'cpgenbtn',event:['click',function(ev){ chrome.runtime.sendMessage({goToOrVisitTab:'options.html?palette='+hex}, function(r){}); ev.preventDefault();},true]}),
+		Cr.elm('input',{type:'image',role:'img',style:iconStyles,src:chrome.runtime.getURL('img/icons/history/icon32.png'),title:chrome.i18n.getMessage('history'),id:'cphistbtn',event:['click',function(ev){ if(!ev.isTrusted){return;}
+chrome.runtime.sendMessage({goToOrVisitTab:'options.html?history='+hex}, function(r){}); ev.preventDefault();},true]}),
+		Cr.elm('input',{type:'image',role:'img',style:iconStyles,src:chrome.runtime.getURL('img/icons/palette/icon32.png'),title:chrome.i18n.getMessage('generate_palette'),id:'cpgenbtn',event:['click',function(ev){ if(!ev.isTrusted){return;}
+chrome.runtime.sendMessage({goToOrVisitTab:'options.html?palette='+hex}, function(r){}); ev.preventDefault();},true]}),
 		Cr.elm('a',{target:'_blank', rel: 'noreferrer', href: 'https://vidsbee.com/ColorPick/Thanks/?search=%23'+hex+' '+fmt_rgb, childNodes:[Cr.elm('img', {style:iconStyles,src: chrome.runtime.getURL('img/icons/search/icon32.png')})]}),
 		Cr.elm('input',{type:'image',role:'img',style:iconStyles,src:chrome.runtime.getURL('img/close.png'),title:chrome.i18n.getMessage('closeAndExit')+' [esc]',id:'cpexitbtn',event:['click',dissableColorPickerFromHere,true]}),
 		(opts.ShowRGBHSL&&opts.EnableRGB&&rgb?Cr.elm('input',{type:'text',readonly:true,style:'max-width:150px;display:block;',value:fmt_rgb,id:'cprgbvl',event:['mouseover',selectTargElm]}):0),
@@ -296,6 +298,7 @@ function picked(ev){
 }
 
 function moveNosnapNotice(ev){
+	if(!ev.isTrusted){return;}
 	var error_container = c=_ge('colorpick-nosnap-notice');
 	var cur_bot = parseInt(error_container.style.bottom);
 	if( ev.buttons == 1 && ev.which == 1){
@@ -395,6 +398,7 @@ function removeExistingNodes(){
 	}
 }
 function wk(ev){
+	if(!ev.isTrusted){return;}
 	if(!isEnabled)return;
 	if(ev.keyCode==27){
 		dissableColorPickerFromHere();
@@ -405,6 +409,7 @@ function wk(ev){
 	}
 }
 function mmf(ev){
+	if(!ev.isTrusted){return;}
 	if(!isEnabled)return;
 	if(!isLocked){
 		if( ev ){
@@ -705,6 +710,7 @@ function updateColorPreview(ev){
 
 
 function ssf(ev){
+	if(!ev.isTrusted){return;}
 	if(!isEnabled)return;
 	if( !c.parentNode ){
 		// this indicates our context has been invalidated by another instance of the script, possibly ext has been reloaded
