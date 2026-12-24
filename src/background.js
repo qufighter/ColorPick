@@ -76,43 +76,6 @@ chrome.tabs.onActivated.addListener(function(activeInfo){
 	lastActiveTabTime=(new Date()).getTime();
 });
 
-chrome.runtime.onMessageExternal.addListener(function(request, sender, sendResponse) {
-	//console.log('external message onMessageExternal', request, sender);
-	var extTabId = request.active_tab;
-	var extWinId = request.active_window;
-	if (sender.id === extensionsKnown.color_pick_tablet){
-
-		if(request.movePixel){
-			chrome.tabs.sendMessage(extTabId, {movePixel:true,_x:request.x,_y:request.y,tabi:extTabId}, function(r) {});
-			sendResponse({});
-		}else if(request.getActivatedStatusFromBg){
-			//console.log('chrome.tabs.sendMessage(',extTabId, {getActivatedStatus:true, tab:extTabId, win:extWinId});
-			chrome.tabs.sendMessage(extTabId, {getActivatedStatus:true, tab:extTabId, win:extWinId}, function(tab_response) {
-				if( chrome.runtime.lastError || !tab_response ){
-					chrome.runtime.sendMessage(extensionsKnown.color_pick_tablet, {extInactive:true, tab:extTabId, win:extWinId}, function(r) {});
-				}else{
-					chrome.runtime.sendMessage(extensionsKnown.color_pick_tablet, tab_response, function(r) {});
-				}
-				//console.log('recieved a response from the tab....', tab_response);
-			});
-			sendResponse({askedTheTab:true});
-		}else if(request.bulkAppendHistories){
-			localStorage['colorPickHistory']=(localStorage['colorPickHistory']||'')+bulkAppendHistories;
-			sendResponse({});
-		}else if(request.getAllHistories){
-			sendResponse({allExtHistories: localStorage['colorPickHistory'] || ''});
-		}else if(request.historyPush && request.hex && request.rgb && request.hsv ){
-			processSetColor({setColor:true,hex:request.hex,rgb:request.rgb,hsv:request.hsv});
-			sendResponse({});
-		}else if(request.goToOrVisitTab){
-			goToOrOpenTab(request.goToOrVisitTab);
-			sendResponse({});
-		}
-	}else{
-		sendResponse({});
-	}
-});
-
 function doCaptueForTab(request,tabId,winId){
 	var cbf=function(dataUrl){
 		var error_capturing = false;
