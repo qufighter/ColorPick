@@ -480,12 +480,8 @@ Cr.elm("div",{id:"mainbox"},[
 		Cr.txt("The same license also registers the color-pick desktop applications"),
 		Cr.elm("br"),
 		Cr.txt("for both Windows and OSX. "),
-		Cr.elm("a",{target:"_blank",href:"http://vidsbee.com/ColorPick/"},[
-			Cr.txt("color-pick.com")
-		]),
-		Cr.txt(" or "),
-		Cr.elm("a",{target:"_blank",href:"http://vidsbee.com/ColorPick/"},[
-			Cr.txt("vidsbee.com/ColorPick")
+		Cr.elm("a",{target:"_blank",href:"https://vidsbee.com/ColorPick/"},[
+			Cr.txt("https://vidsbee.com/ColorPick")
 		]),
 		Cr.elm("br"),
 		Cr.elm("br"),
