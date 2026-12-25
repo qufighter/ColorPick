@@ -28,8 +28,9 @@
       "run_at": "document_idle"
    } ],
    "background": {
-	  "service_worker": "background.js",
-	  "type": "module"
+    "service_worker": "background.js",
+    "scripts": ["background.js"],
+    "type": "module"
    },
    "options_page": "options.html",
    "icons": {
@@ -40,26 +41,26 @@
       "128": "img/icon128.png"
    },
    "web_accessible_resources": [{
-	   "resources": [
-		 "img/icon16.png",
-		 "img/icon64.png",
-		 "img/icons/palette/icon32.png",
-		 "img/icons/history/icon32.png",
-		 "img/icons/search/icon32.png",
-		 "img/game/bunny.webp",
-		 "img/game/rabbit.webp",
-		 "img/crosshair.png",
-		 "img/close.png"
-		],
-	   "matches":[ "<all_urls>", "file:///*" ]
+     "resources": [
+     "img/icon16.png",
+     "img/icon64.png",
+     "img/icons/palette/icon32.png",
+     "img/icons/history/icon32.png",
+     "img/icons/search/icon32.png",
+     "img/game/bunny.webp",
+     "img/game/rabbit.webp",
+     "img/crosshair.png",
+     "img/close.png"
+    ],
+     "matches":[ "<all_urls>", "file:///*" ]
    }],
    "permissions": [
       "activeTab", "tabs", "scripting", "storage", "clipboardWrite"
    ],
    "browser_specific_settings": {"gecko": {"id": "jid1-kCS67LPIOiGf2Q@jetpack"}},
    "content_security_policy": {
-	   "extension_pages": "script-src 'self'; object-src 'self'",
-	   "sandbox": "sandbox allow-scripts; script-src 'self'"
+     "extension_pages": "script-src 'self'; object-src 'self'",
+     "sandbox": "sandbox allow-scripts; script-src 'self'"
    },
    "default_locale": "en",
    "version": "0.0.3.5"
