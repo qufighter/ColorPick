@@ -1557,7 +1557,7 @@ Cr.elm("div",{id:"mainbox"},[
 	Cr.elm("br",{}),
 	Cr.elm('span',{'id':'rate_position'}),
 	Cr.txt(' '+chrome.i18n.getMessage('extName')+" "+String.fromCharCode(169)),
-	Cr.elm("a",{target:"_blank",href:"http://vidsbee.com/ColorPick/"},[
+	Cr.elm("a",{target:"_blank",href:"https://vidsbee.com/ColorPick/"},[
 		Cr.txt("Vidsbee.com")
 	])
 
