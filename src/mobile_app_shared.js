@@ -31,7 +31,7 @@ function createPhoneDiv(){
 					// 	Cr.elm('span',{style:'font-family:monospace'},[Cr.txt('BASIC ')]),
 					// 	Cr.txt('version now available for FREE')
 					// ]),
-					Cr.elm('a', {style:'float:left;margin:10px 10px 10px 0;',target:"_blank",href:'http://vidsbee.com/ColorPick/Mobile'},[
+					Cr.elm('a', {style:'float:left;margin:10px 10px 10px 0;',target:"_blank",href:'https://vidsbee.com/ColorPick/Mobile'},[
 						Cr.elm('img',{src:'img/simulator.png',width:137,style:'min-height:240px'})
 					]),
 					Cr.elm('strong',{style:'font-size:16px;'},[
@@ -40,7 +40,7 @@ function createPhoneDiv(){
 					Cr.elm('br'),
 
 					Cr.txt('  Details and Web demo at '),
-					Cr.elm('a', {target:"_blank",href:'http://vidsbee.com/ColorPick/Mobile'},[
+					Cr.elm('a', {target:"_blank",href:'https://vidsbee.com/ColorPick/Mobile'},[
 						Cr.txt("vidsbee.com/ColorPick/Mobile")
 					]),
 					//Cr.txt('.'),
