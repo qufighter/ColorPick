@@ -51,13 +51,10 @@
      "img/close.png"
    ],
    "permissions": [
-      "activeTab", "tabs", "scripting", "storage", "clipboardWrite"
+      "activeTab", "tabs", "<all_urls>", "storage", "alarms", "clipboardWrite"
    ],
    "browser_specific_settings": {"gecko": {"id": "jid1-kCS67LPIOiGf2Q@jetpack"}},
-   "content_security_policy": {
-          "extension_pages": "script-src 'self'; object-src 'self'",
-          "sandbox": "sandbox allow-scripts; script-src 'self'"
-   },
+   "content_security_policy": "script-src 'self'; object-src 'self'",
    "default_locale": "en",
-   "version": "0.0.2.39"
+   "version": "0.0.2.40"
 }
